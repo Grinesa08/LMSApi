@@ -1,0 +1,54 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title></title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 80%;
+            margin: 0 auto;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            background-color: #f9f9f9;
+        }
+
+        .header {
+            text-align: center;
+            padding-bottom: 20px;
+        }
+
+        .content {
+            margin-top: 20px;
+        }
+
+        .footer {
+            margin-top: 30px;
+            text-align: center;
+            font-size: 0.9em;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Time Off Request</h1>
+        </div>
+        <div class="content">
+            <p>Dear <strong>{{teamLeadName}}</strong>,</p>
+            <p>I hope this message finds you well. I am writing to inform you that <strong>{{employeeName}}</strong> has requested time off from <strong>{{startDate}}</strong> to <strong>{{endDate}}</strong>.</p>
+            <p>Please consider processing this request through your account.</p>
+            <p>Thank you for your attention to this matter.</p>
+        </div>
+        <div class="footer">
+            <p>&copy; 2024 LMS Center. All rights reserved.</p>
+        </div>
+    </div>
+</body>
+</html>

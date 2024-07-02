@@ -1,0 +1,32 @@
+﻿using LMS.Domain.Employees;
+using System.ComponentModel.DataAnnotations.Schema;
+using System.ComponentModel.DataAnnotations;
+using EcommerceDomain.LeaveTypes;
+
+namespace EcommerceDomain.LeaveRequests
+{
+    public class LeaveRequest
+    {
+        [Key]
+        public int Id { get; set; }
+        [ForeignKey("RequestingEmployeeId")]
+        public Employee RequestingEmployee { get; set; }
+        public string RequestingEmployeeId { get; set; }
+        public DateTime StartDate { get; set; }
+        public DateTime EndDate { get; set; }
+        [ForeignKey("LeaveTypeId")]
+        public LeaveType LeaveType { get; set; }
+        public int LeaveTypeId { get; set; }
+        public DateTime DateRequested { get; set; }
+        public string RequestComments { get; set; }
+        public DateTime DateActioned { get; set; }
+        public bool Approved { get; set; } = false;
+        public bool Cancelled { get; set; } = false;
+        public string ReasonForCancelation { get; set; }
+
+        [ForeignKey("ApprovedById")]
+        [InverseProperty("ApprovedLeaveRequests")]
+        public Employee ApprovedBy { get; set; }
+        public string ApprovedById { get; set; }
+    }
+}
